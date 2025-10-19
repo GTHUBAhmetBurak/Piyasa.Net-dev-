@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piyasa.net</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="splashAdModal" class="modal">
+        <div class="modal-content ad-content">
+            <span class="close-btn" onclick="closeModal('splashAdModal')">&times;</span>
+            <h3>Özel Teklif!</h3>
+            <img src="images/reklam.jpeg" alt="Reklam Görseli" style="width: 100%; height: auto;">
+            <p>Haftanın en cazip fırsatlarını kaçırmayın!</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo" onclick="window.location.reload()">Piyasa.Net</div>
+        
+        <div class="search-container">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Şehir, başlık veya açıklama ile ara...">
+                <button onclick="filterAndSearch()">Ara</button>
+            </div>
+            <ul id="suggestionList" class="suggestions"></ul>
+        </div>
+        
+        <nav>
+            <a href="#" id="loginBtn">Giriş Yap / Kayıt Ol</a>
+            <a href="#" id="postAdBtn" class="primary-btn">Ücretsiz İlan Ver</a>
+        </nav>
+    </header>
+
+    <main>
+        <aside class="sidebar">
+            <h3>Kategoriler</h3>
+            <ul id="categoryList"></ul>
+        </aside>
+
+        <section class="content">
+            
+            <div class="featured-section">
+                <h2>Öne Çıkan Fırsatlar</h2>
+                <div class="featured-slider" id="featuredSlider">
+                </div>
+            </div>
+
+            <h2 id="listingTitle">Tüm İlanlar</h2>
+            <div id="listing-container" class="listing-grid">
+            </div>
+
+        </section>
+
+        <div id="adModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('adModal')">&times;</span>
+                <h3>Yeni İlan Ekle</h3>
+                <form id="adForm">
+                    
+                    <div class="form-group">
+                        <label for="adCategory">Kategori Seçimi:</label>
+                        <select id="adCategory" required>
+                            <option value="">-- Lütfen Seçiniz --</option>
+                        </select>
+                        <p class="validation-message" id="categoryError"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adTitle">İlan Başlığı (En az 15 karakter):</label>
+                        <input type="text" id="adTitle" minlength="15" required>
+                        <p class="validation-message" id="titleError"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adDescription">Açıklama:</label>
+                        <textarea id="adDescription" rows="5" required></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 20px;">
+                         <div class="form-group" style="flex:1;">
+                            <label for="adLocation">Konum (Şehir/İlçe):</label>
+                            <input type="text" id="adLocation" required>
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label for="adPrice">Fiyat (Sadece Rakam):</label>
+                            <input type="number" id="adPrice" min="1" required>
+                        </div>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="adPhotos">Fotoğraflar (Min. 1, Max. 5):</label>
+                        <input type="file" id="adPhotos" accept="image/*" multiple required>
+                        
+                        <div id="photoPreviewContainer" class="photo-previews">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn">İlanı Yayınla</button>
+                </form>
+            </div>
+        </div>
+        
+        <div id="authModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('authModal')">&times;</span>
+                <h3>Giriş Yap / Kayıt Ol</h3>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="authEmail">E-posta:</label>
+                        <input type="email" id="authEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="authPassword">Şifre:</label>
+                        <input type="password" id="authPassword" required>
+                    </div>
+                    <button type="submit">Giriş Yap (Simüle)</button>
+                    <p>Hesabın yok mu? <a href="#" onclick="alert('Kayıt Sayfasına Yönlendirildi (Simüle)')">Hemen Kayıt Ol</a></p>
+                </form>
+            </div>
+        </div>
+
+        <div id="detailModal" class="modal">
+            <div class="modal-content detail-content">
+                <span class="close-btn" onclick="closeModal('detailModal')">&times;</span>
+                <div id="detailContent"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; Piyasa.net Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
